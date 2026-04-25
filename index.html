@@ -3,42 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gemini Lyric Pitch Game</title>
+  <title>Pitch Rhythm Builder</title>
   <style>
     :root {
       color-scheme: dark;
       --bg: #0d1014;
-      --surface: #181d24;
-      --surface-2: #222936;
-      --line: #374151;
-      --text: #f8fafc;
-      --muted: #a7b0bf;
-      --blue: #61dafb;
-      --pink: #ff7aa8;
-      --green: #86efac;
-      --yellow: #facc15;
-      --red: #fb7185;
+      --panel: #171c24;
+      --panel-2: #222a36;
+      --line: #394455;
+      --text: #f7f4ed;
+      --muted: #aab3c2;
+      --dim: #737d8c;
+      --accent: #64d2ff;
+      --good: #8ee68e;
+      --warn: #ffd166;
+      --bad: #ff7b7b;
+      --pink: #ff83b2;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       min-height: 100vh;
       font-family: "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
       background:
-        linear-gradient(145deg, rgba(97, 218, 251, 0.13), transparent 38%),
-        linear-gradient(330deg, rgba(255, 122, 168, 0.12), transparent 42%),
+        linear-gradient(140deg, rgba(100, 210, 255, 0.13), transparent 38%),
+        linear-gradient(315deg, rgba(255, 131, 178, 0.10), transparent 42%),
         var(--bg);
       color: var(--text);
     }
 
     main {
-      width: min(1180px, calc(100vw - 28px));
+      width: min(1220px, calc(100vw - 28px));
       margin: 0 auto;
-      padding: 26px 0 36px;
+      padding: 24px 0 38px;
     }
 
     header {
@@ -51,10 +50,13 @@
 
     h1 {
       margin: 0;
-      font-size: clamp(31px, 5vw, 58px);
+      font-size: clamp(32px, 5vw, 58px);
       line-height: 1;
       letter-spacing: 0;
     }
+
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    h3 { margin: 0 0 10px; font-size: 16px; }
 
     .subtitle {
       margin: 10px 0 0;
@@ -62,77 +64,117 @@
       font-size: 15px;
     }
 
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    button, .file-label {
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 14px;
+      background: var(--accent);
+      color: #061016;
+      font-weight: 850;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+    }
+
+    button.secondary, .file-label {
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+    }
+
+    button.danger { background: var(--bad); color: #1a0505; }
+    button.active { background: var(--warn); color: #151006; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    input[type="file"] { display: none; }
+
+    textarea, input[type="number"], input[type="text"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0c0f14;
+      color: var(--text);
+      padding: 10px 11px;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 230px;
+      resize: vertical;
+      font: 13px/1.45 Consolas, "Cascadia Mono", monospace;
+    }
+
+    audio { width: 100%; }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(23, 28, 36, 0.94);
+      padding: 16px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .stack { display: grid; gap: 12px; }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .status {
+      min-height: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 9px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
     .stats {
       display: grid;
-      grid-template-columns: repeat(3, minmax(94px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      min-width: min(390px, 100%);
     }
 
     .stat {
       border: 1px solid var(--line);
       border-radius: 8px;
-      background: rgba(24, 29, 36, 0.92);
-      padding: 12px;
+      background: rgba(255,255,255,0.035);
+      padding: 10px;
       text-align: right;
     }
 
-    .stat span {
-      display: block;
-      margin-bottom: 5px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .stat strong {
-      font-size: 24px;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    button {
-      border: 0;
-      border-radius: 8px;
-      padding: 12px 16px;
-      background: var(--blue);
-      color: #061015;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    button.secondary {
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      color: var(--text);
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .status {
-      color: var(--muted);
-      min-height: 22px;
-      font-size: 14px;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr 330px;
-      gap: 14px;
-      align-items: stretch;
-    }
+    .stat span { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+    .stat strong { font-size: 24px; }
 
     .playfield {
       position: relative;
-      min-height: 590px;
+      min-height: 560px;
       border: 1px solid var(--line);
       border-radius: 8px;
       overflow: hidden;
@@ -147,36 +189,63 @@
       right: 0;
       bottom: 90px;
       height: 56px;
-      border-top: 2px solid rgba(250, 204, 21, 0.85);
-      border-bottom: 2px solid rgba(250, 204, 21, 0.85);
+      border-top: 2px solid rgba(250, 204, 21, 0.86);
+      border-bottom: 2px solid rgba(250, 204, 21, 0.86);
       background: rgba(250, 204, 21, 0.08);
-      box-shadow: 0 0 26px rgba(250, 204, 21, 0.18);
     }
 
-    .lyric-note {
+    .lyric-display {
       position: absolute;
-      width: clamp(72px, 13vw, 132px);
+      left: 18px;
+      right: 18px;
+      top: 18px;
+      min-height: 58px;
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 8px;
+      background: rgba(7, 10, 14, 0.78);
+      padding: 10px 14px;
+      text-align: center;
+      font-size: clamp(21px, 3.8vw, 40px);
+      line-height: 1.25;
+      z-index: 4;
+    }
+
+    .lyric-word {
+      display: inline-block;
+      margin: 0 3px 5px;
+      padding: 0 5px 3px;
+      border-radius: 6px;
+      color: #8e98a7;
+      background: rgba(255,255,255,0.055);
+    }
+
+    .lyric-word.active {
+      color: #fff;
+      background: rgba(100, 210, 255, 0.24);
+      box-shadow: 0 0 0 1px rgba(100, 210, 255, 0.46) inset;
+    }
+
+    .lyric-word.done { color: var(--good); }
+
+    .note {
+      position: absolute;
+      min-width: 72px;
+      max-width: 148px;
       min-height: 34px;
       border-radius: 8px;
       padding: 7px 9px;
       transform: translate(-50%, -50%);
-      background: var(--blue);
-      color: #061015;
-      box-shadow: 0 12px 28px rgba(97, 218, 251, 0.18);
+      background: var(--accent);
+      color: #061016;
+      font-size: 13px;
       font-weight: 850;
       text-align: center;
-      line-height: 1.22;
       pointer-events: none;
+      box-shadow: 0 12px 28px rgba(100, 210, 255, 0.18);
     }
 
-    .lyric-note.hit {
-      background: var(--green);
-    }
-
-    .lyric-note.miss {
-      background: var(--red);
-      opacity: 0.58;
-    }
+    .note.hit { background: var(--good); }
+    .note.miss { background: var(--bad); opacity: 0.58; }
 
     .voice-dot {
       position: absolute;
@@ -188,142 +257,72 @@
       border: 3px solid white;
       background: var(--pink);
       transform: translate(-50%, 50%);
-      box-shadow: 0 0 26px rgba(255, 122, 168, 0.72);
+      box-shadow: 0 0 26px rgba(255, 131, 178, 0.72);
       opacity: 0.25;
-      transition: left 70ms linear, opacity 100ms ease;
-      pointer-events: none;
       z-index: 5;
-    }
-
-    .now-lyric {
-      position: absolute;
-      left: 20px;
-      right: 20px;
-      top: 18px;
-      min-height: 56px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(9, 12, 16, 0.72);
-      color: var(--text);
-      font-size: clamp(22px, 3.8vw, 42px);
-      line-height: 1.25;
-      text-align: center;
-      padding: 10px 14px;
-      z-index: 6;
-    }
-
-    .lyric-word {
-      display: inline-block;
-      margin: 0 3px 5px;
-      padding: 0 5px 3px;
-      border-radius: 6px;
-      color: #8c95a3;
-      background: rgba(255,255,255,0.055);
-    }
-
-    .lyric-word.active {
-      color: #fff;
-      background: rgba(97, 218, 251, 0.25);
-      box-shadow: 0 0 0 1px rgba(97, 218, 251, 0.5) inset;
-    }
-
-    .lyric-word.done {
-      color: var(--green);
-    }
-
-    .side {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .box {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(24, 29, 36, 0.94);
-      padding: 16px;
-    }
-
-    .box h2 {
-      margin: 0 0 12px;
-      font-size: 17px;
-    }
-
-    .readout {
-      display: grid;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .readout strong {
-      color: var(--text);
-      font-size: 23px;
     }
 
     .meter {
       height: 14px;
-      border-radius: 999px;
       border: 1px solid var(--line);
-      background: #0b0d11;
+      border-radius: 999px;
+      background: #0c0f14;
       overflow: hidden;
     }
 
     .meter > div {
-      width: 0%;
       height: 100%;
-      background: linear-gradient(90deg, var(--red), var(--yellow), var(--green));
-      transition: width 80ms linear;
+      width: 0%;
+      background: linear-gradient(90deg, var(--bad), var(--warn), var(--good));
+      transition: width 90ms linear;
     }
 
-    .lyrics {
-      max-height: 210px;
-      overflow: auto;
+    .preview-list {
       display: grid;
       gap: 7px;
+      max-height: 280px;
+      overflow: auto;
       padding-right: 4px;
     }
 
-    .lyrics div {
-      border-left: 3px solid transparent;
-      padding: 4px 0 4px 8px;
-      color: var(--muted);
-      line-height: 1.35;
-      font-size: 14px;
-    }
-
-    .lyrics div.active {
-      border-left-color: var(--yellow);
-      color: var(--text);
-      font-weight: 750;
-    }
-
-    audio {
-      width: 100%;
-      margin-top: 8px;
-    }
-
-    .tips {
-      margin: 0;
-      padding-left: 18px;
+    .preview-item {
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.035);
+      padding: 8px 10px;
       color: var(--muted);
       font-size: 14px;
-      line-height: 1.7;
     }
 
-    @media (max-width: 900px) {
-      header,
-      .layout {
-        grid-template-columns: 1fr;
-      }
+    .preview-item.active { border-color: var(--accent); color: var(--text); }
 
-      .stats {
-        width: 100%;
-      }
+    .word-line {
+      min-height: 84px;
+      font-size: clamp(23px, 4vw, 42px);
+      font-weight: 850;
+      line-height: 1.2;
+    }
 
-      .playfield {
-        min-height: 500px;
-      }
+    .word-chip {
+      display: inline-block;
+      margin: 0 3px 6px;
+      padding: 0 5px 3px;
+      border-radius: 6px;
+      color: var(--dim);
+      background: rgba(255,255,255,0.055);
+    }
+
+    .word-chip.active { color: #fff; background: rgba(100, 210, 255, 0.22); }
+    .word-chip.done { color: var(--good); }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 920px) {
+      header, .grid, .split { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -331,244 +330,304 @@
   <main>
     <header>
       <div>
-        <h1>Gemini Lyric Pitch</h1>
-        <p class="subtitle">새 음악과 가사로 다시 만든 목소리 음정 리듬게임 실험판</p>
+        <h1>Pitch Rhythm Builder</h1>
+        <p class="subtitle">mp3, LRC, 단어 싱크, 피치 JSON을 넣어서 브라우저에서 바로 리듬게임을 만드는 도구</p>
       </div>
-      <section class="stats" aria-label="score stats">
-        <div class="stat"><span>점수</span><strong id="score">0</strong></div>
-        <div class="stat"><span>콤보</span><strong id="combo">0</strong></div>
-        <div class="stat"><span>성공률</span><strong id="accuracy">0%</strong></div>
-      </section>
+      <span class="pill">정적 HTML · 서버 코드 없음</span>
     </header>
 
-    <div class="controls">
-      <button id="micButton">마이크 켜기</button>
-      <button id="startButton" class="secondary" disabled>게임 시작</button>
-      <button id="resetButton" class="secondary">리셋</button>
-      <span class="status" id="status">마이크 권한을 먼저 허용해줘.</span>
-    </div>
+    <nav class="tabs">
+      <button class="tab-button active" data-tab="game">게임 만들기</button>
+      <button class="tab-button secondary" data-tab="lrc">LRC 찍기</button>
+      <button class="tab-button secondary" data-tab="word">단어 싱크 JSON</button>
+      <button class="tab-button secondary" data-tab="pitch">피치 JSON</button>
+    </nav>
 
-    <section class="layout">
-      <div class="playfield" id="playfield">
-        <div class="target-band"></div>
-        <div class="voice-dot" id="voiceDot"></div>
-        <div class="now-lyric" id="nowLyric">음악 정보를 읽는 중...</div>
-      </div>
-
-      <aside class="side">
-        <div class="box">
-          <h2>현재 입력</h2>
-          <div class="readout">
-            <span>내 음정 <strong id="pitchText">-- Hz</strong></span>
-            <span>목표 <strong id="targetText">-- Hz</strong></span>
-            <span>마이크 볼륨</span>
+    <section id="game" class="tab-panel active">
+      <div class="grid">
+        <aside class="panel stack">
+          <h2>게임 재료</h2>
+          <label class="file-label">mp3 선택<input id="gameAudioFile" type="file" accept="audio/*"></label>
+          <label class="file-label">피치 JSON 선택<input id="gamePitchFile" type="file" accept=".json,application/json"></label>
+          <label class="file-label">LRC 선택<input id="gameLrcFile" type="file" accept=".lrc,.txt,text/plain"></label>
+          <button id="demoButton" class="secondary">현재 샘플 불러오기</button>
+          <button id="micButton" class="secondary">마이크 켜기</button>
+          <button id="startGameButton" disabled>게임 시작</button>
+          <button id="resetGameButton" class="secondary">리셋</button>
+          <audio id="gameAudio" controls preload="metadata"></audio>
+          <div class="stats">
+            <div class="stat"><span>점수</span><strong id="score">0</strong></div>
+            <div class="stat"><span>콤보</span><strong id="combo">0</strong></div>
+            <div class="stat"><span>성공률</span><strong id="accuracy">0%</strong></div>
+          </div>
+          <div class="stack">
+            <div>내 음정 <strong id="pitchText">-- Hz</strong></div>
+            <div>목표 <strong id="targetText">-- Hz</strong></div>
             <div class="meter"><div id="volumeBar"></div></div>
           </div>
-        </div>
+          <p class="status" id="gameStatus">mp3와 피치 JSON을 넣으면 게임이 준비돼.</p>
+        </aside>
 
-        <div class="box">
-          <h2>음악</h2>
-          <audio id="song" src="assets/music_from_Gemini_for_game.mp3" preload="auto" controls></audio>
+        <div class="panel">
+          <div class="playfield" id="playfield">
+            <div class="lyric-display" id="lyricDisplay">게임 정보를 기다리는 중...</div>
+            <div class="target-band"></div>
+            <div class="voice-dot" id="voiceDot"></div>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <div class="box">
-          <h2>가사 진행</h2>
-          <div class="lyrics" id="lyricsList"></div>
+    <section id="lrc" class="tab-panel">
+      <div class="grid">
+        <aside class="panel stack">
+          <h2>LRC 찍기</h2>
+          <label class="file-label">mp3 선택<input id="lrcAudioFile" type="file" accept="audio/*"></label>
+          <audio id="lrcAudio" controls preload="metadata"></audio>
+          <textarea id="lrcLyricsInput" placeholder="한 줄에 한 가사씩 넣어줘"></textarea>
+          <div class="row">
+            <button id="lrcStartButton">처음부터 시작</button>
+            <button id="lrcTapButton" class="secondary">Space / 클릭으로 줄 찍기</button>
+            <button id="lrcUndoButton" class="secondary">취소</button>
+          </div>
+          <p class="status" id="lrcStatus">가사 줄이 시작되는 순간마다 Space를 눌러줘.</p>
+        </aside>
+        <div class="panel stack">
+          <h2>LRC 출력</h2>
+          <div class="word-line" id="lrcCurrentLine">가사를 입력해줘.</div>
+          <textarea id="lrcOutput" spellcheck="false"></textarea>
+          <div class="row">
+            <button id="lrcCopyButton" class="secondary">복사</button>
+            <button id="lrcDownloadButton" class="secondary">다운로드</button>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <div class="box">
-          <h2>규칙</h2>
-          <ul class="tips">
-            <li>단어 노트가 노란 구간에 들어올 때 목표 음정을 내면 성공.</li>
-            <li>상단 가사는 현재 부를 단어만 밝게 표시돼.</li>
-            <li>타이밍은 네가 찍은 단어 싱크 JSON을 그대로 사용해.</li>
-          </ul>
+    <section id="word" class="tab-panel">
+      <div class="grid">
+        <aside class="panel stack">
+          <h2>단어 싱크 JSON</h2>
+          <label class="file-label">mp3 선택<input id="wordAudioFile" type="file" accept="audio/*"></label>
+          <label class="file-label">LRC 불러오기<input id="wordLrcFile" type="file" accept=".lrc,.txt,text/plain"></label>
+          <audio id="wordAudio" controls preload="metadata"></audio>
+          <textarea id="wordLyricsInput" placeholder="LRC가 없으면 여기에 일반 가사를 넣어도 돼."></textarea>
+          <div class="row">
+            <button id="wordStartButton">처음부터 시작</button>
+            <button id="wordTapButton" class="secondary">Space / 클릭으로 단어 찍기</button>
+            <button id="wordUndoButton" class="secondary">취소</button>
+          </div>
+          <p class="status" id="wordStatus">단어가 시작되는 순간마다 Space를 눌러줘.</p>
+        </aside>
+        <div class="panel stack">
+          <h2>word-sync-v1 출력</h2>
+          <div class="word-line" id="wordPreview">가사를 입력해줘.</div>
+          <textarea id="wordOutput" spellcheck="false"></textarea>
+          <div class="row">
+            <button id="wordCopyButton" class="secondary">복사</button>
+            <button id="wordDownloadButton" class="secondary">다운로드</button>
+          </div>
         </div>
-      </aside>
+      </div>
+    </section>
+
+    <section id="pitch" class="tab-panel">
+      <div class="grid">
+        <aside class="panel stack">
+          <h2>피치 JSON</h2>
+          <label class="file-label">mp3 선택<input id="pitchAudioFile" type="file" accept="audio/*"></label>
+          <label class="file-label">word-sync JSON 선택<input id="pitchSyncFile" type="file" accept=".json,application/json"></label>
+          <audio id="pitchAudio" controls preload="metadata"></audio>
+          <div class="row">
+            <button id="pitchMicButton" class="secondary">마이크 켜기</button>
+            <button id="pitchStartButton" disabled>처음부터 캡처</button>
+            <button id="pitchSaveButton" class="secondary" disabled>현재 음정 저장</button>
+            <button id="pitchResetButton" class="danger">피치 리셋</button>
+          </div>
+          <div class="stack">
+            <div>감지 음정 <strong id="capturePitchText">-- Hz</strong></div>
+            <div class="meter"><div id="captureVolumeBar"></div></div>
+          </div>
+          <p class="status" id="pitchStatus">word-sync JSON과 mp3를 넣고 마이크를 켜줘.</p>
+        </aside>
+        <div class="panel stack">
+          <h2>word-pitch-v1 출력</h2>
+          <div class="word-line" id="pitchPreview">준비 중...</div>
+          <textarea id="pitchOutput" spellcheck="false"></textarea>
+          <div class="row">
+            <button id="pitchCopyButton" class="secondary">복사</button>
+            <button id="pitchDownloadButton" class="secondary">다운로드</button>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <script>
-    const song = document.getElementById("song");
-    const playfield = document.getElementById("playfield");
-    const micButton = document.getElementById("micButton");
-    const startButton = document.getElementById("startButton");
-    const resetButton = document.getElementById("resetButton");
-    const statusText = document.getElementById("status");
-    const scoreText = document.getElementById("score");
-    const comboText = document.getElementById("combo");
-    const accuracyText = document.getElementById("accuracy");
-    const pitchText = document.getElementById("pitchText");
-    const targetText = document.getElementById("targetText");
-    const volumeBar = document.getElementById("volumeBar");
-    const voiceDot = document.getElementById("voiceDot");
-    const nowLyric = document.getElementById("nowLyric");
-    const lyricsList = document.getElementById("lyricsList");
-    const fallbackWordSyncData = {"audio":"assets/music_from_Gemini_for_game.mp3","format":"word-sync-v1","lines":[{"lineIndex":0,"text":"Lights on, grid is wide","words":[{"wordIndex":0,"word":"Lights","time":16.181},{"wordIndex":1,"word":"on,","time":17.105},{"wordIndex":2,"word":"grid","time":17.911},{"wordIndex":3,"word":"is","time":18.455},{"wordIndex":4,"word":"wide","time":18.973}]},{"lineIndex":1,"text":"Something new on every side","words":[{"wordIndex":0,"word":"Something","time":20.055},{"wordIndex":1,"word":"new","time":21.054},{"wordIndex":2,"word":"on","time":21.346},{"wordIndex":3,"word":"every","time":21.898},{"wordIndex":4,"word":"side","time":22.797}]},{"lineIndex":2,"text":"Clicking into place","words":[{"wordIndex":0,"word":"Clicking","time":24.108},{"wordIndex":1,"word":"into","time":24.959},{"wordIndex":2,"word":"place","time":25.853}]},{"lineIndex":3,"text":"Finding rhythm, finding space","words":[{"wordIndex":0,"word":"Finding","time":28.068},{"wordIndex":1,"word":"rhythm,","time":29.042},{"wordIndex":2,"word":"finding","time":29.85},{"wordIndex":3,"word":"space","time":30.795}]},{"lineIndex":4,"text":"Clicking into place a place","words":[{"wordIndex":0,"word":"Clicking","time":32.02},{"wordIndex":1,"word":"into","time":33.033},{"wordIndex":2,"word":"place","time":33.872},{"wordIndex":3,"word":"a","time":34.287},{"wordIndex":4,"word":"place","time":34.831}]},{"lineIndex":5,"text":"Finding rhythm, finding space","words":[{"wordIndex":0,"word":"Finding","time":36.029},{"wordIndex":1,"word":"rhythm,","time":37.049},{"wordIndex":2,"word":"finding","time":37.821},{"wordIndex":3,"word":"space","time":38.78}]},{"lineIndex":6,"text":"No rules written, just a glow","words":[{"wordIndex":0,"word":"No","time":40.071},{"wordIndex":1,"word":"rules","time":40.608},{"wordIndex":2,"word":"written,","time":41.109},{"wordIndex":3,"word":"just","time":41.841},{"wordIndex":4,"word":"a","time":42.39},{"wordIndex":5,"word":"glow","time":42.866}]},{"lineIndex":7,"text":"Ready for the green light, go","words":[{"wordIndex":0,"word":"Ready","time":44.058},{"wordIndex":1,"word":"for","time":44.345},{"wordIndex":2,"word":"the","time":44.833},{"wordIndex":3,"word":"green","time":45.153},{"wordIndex":4,"word":"light,","time":45.615},{"wordIndex":5,"word":"go","time":46.063}]},{"lineIndex":8,"text":"Jump the gap and take the prize","words":[{"wordIndex":0,"word":"Jump","time":48.079},{"wordIndex":1,"word":"the","time":48.546},{"wordIndex":2,"word":"gap","time":48.859},{"wordIndex":3,"word":"and","time":49.32},{"wordIndex":4,"word":"take","time":49.853},{"wordIndex":5,"word":"the","time":50.359},{"wordIndex":6,"word":"prize","time":50.877}]},{"lineIndex":9,"text":"Pixel fire in our eyes","words":[{"wordIndex":0,"word":"Pixel","time":52.103},{"wordIndex":1,"word":"fire","time":52.846},{"wordIndex":2,"word":"in","time":53.534},{"wordIndex":3,"word":"our","time":53.927},{"wordIndex":4,"word":"eyes","time":54.549}]},{"lineIndex":10,"text":"Starting up the grand design","words":[{"wordIndex":0,"word":"Starting","time":56.147},{"wordIndex":1,"word":"up","time":56.576},{"wordIndex":2,"word":"the","time":56.876},{"wordIndex":3,"word":"grand","time":57.14},{"wordIndex":4,"word":"design","time":57.339}]},{"lineIndex":11,"text":"Watch the colors fall in line","words":[{"wordIndex":0,"word":"Watch","time":58.403},{"wordIndex":1,"word":"the","time":58.678},{"wordIndex":2,"word":"colors","time":58.92},{"wordIndex":3,"word":"fall","time":59.157},{"wordIndex":4,"word":"in","time":59.346},{"wordIndex":5,"word":"line","time":59.763}]},{"lineIndex":12,"text":"Play it out and find the way","words":[{"wordIndex":0,"word":"Play","time":60.261},{"wordIndex":1,"word":"it","time":60.47},{"wordIndex":2,"word":"out","time":60.831},{"wordIndex":3,"word":"and","time":61.05},{"wordIndex":4,"word":"find","time":61.239},{"wordIndex":5,"word":"the","time":61.425},{"wordIndex":6,"word":"way","time":61.59}]},{"lineIndex":13,"text":"Turning midnight into day","words":[{"wordIndex":0,"word":"Turning","time":62.061},{"wordIndex":1,"word":"midnight","time":62.572},{"wordIndex":2,"word":"into","time":63.092},{"wordIndex":3,"word":"day","time":63.794}]},{"lineIndex":14,"text":"Turning midnight into day","words":[{"wordIndex":0,"word":"Turning","time":64.535},{"wordIndex":1,"word":"midnight","time":65.083},{"wordIndex":2,"word":"into","time":65.614},{"wordIndex":3,"word":"day","time":66.063}]}]};
+    const $ = (id) => document.getElementById(id);
+    const noteNames = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 
-    const minHz = 220;
-    const maxHz = 660;
-    const travelTime = 3.1;
-    const hitWindow = 0.34;
-    const pitchToleranceCents = 180;
+    const app = {
+      gameAudioUrl: "",
+      gameData: null,
+      gameChart: [],
+      noteEls: new Map(),
+      playing: false,
+      score: 0,
+      combo: 0,
+      hits: 0,
+      judged: 0,
+      mic: null,
+      analyser: null,
+      audioContext: null,
+      pitch: 0,
+      volume: 0
+    };
 
-    let chart = [];
-    let noteEls = new Map();
-    let lyricEls = [];
-    let wordSyncData = null;
-    let pitchData = null;
-    let audioContext;
-    let analyser;
-    let micStream;
-    let pitch = 0;
-    let volume = 0;
-    let score = 0;
-    let combo = 0;
-    let judged = 0;
-    let hits = 0;
-    let playing = false;
-    let rafId = 0;
-
-    function renderLyricsList() {
-      lyricsList.innerHTML = "";
-      if (!wordSyncData) return;
-      lyricEls = wordSyncData.lines.map((line) => {
-        const el = document.createElement("div");
-        const firstWord = line.words.find((word) => word.time !== null);
-        el.textContent = `${firstWord ? formatTime(firstWord.time) : "--:--.--"}  ${line.text}`;
-        lyricsList.appendChild(el);
-        return el;
-      });
-    }
+    const lrc = { lines: [], times: [], index: 0, history: [] };
+    const word = { lines: [], units: [], index: 0, history: [] };
+    const cap = { data: null, units: [], index: 0, capturing: false };
 
     function formatTime(time) {
-      const safeTime = Math.max(0, time || 0);
-      const minutes = Math.floor(safeTime / 60).toString().padStart(2, "0");
-      const seconds = Math.floor(safeTime % 60).toString().padStart(2, "0");
-      const fraction = Math.round((safeTime % 1) * 100).toString().padStart(2, "0");
-      return `${minutes}:${seconds}.${fraction}`;
+      const safe = Math.max(0, time || 0);
+      const m = Math.floor(safe / 60).toString().padStart(2, "0");
+      const s = Math.floor(safe % 60).toString().padStart(2, "0");
+      const f = Math.round((safe % 1) * 100).toString().padStart(2, "0");
+      return `${m}:${s}.${f}`;
     }
 
     function midiName(hz) {
       if (!hz) return "--";
-      const names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
       const midi = Math.round(69 + 12 * Math.log2(hz / 440));
       const octave = Math.floor(midi / 12) - 1;
-      return `${names[((midi % 12) + 12) % 12]}${octave}`;
-    }
-
-    function normalizePitchData(data) {
-      return {
-        ...data,
-        format: "word-sync-v1",
-        lines: data.lines.map((line) => ({
-          lineIndex: line.lineIndex,
-          text: line.text,
-          words: line.words.map((word) => ({
-            wordIndex: word.wordIndex,
-            word: word.word,
-            time: word.time,
-            pitchHz: word.pitchHz,
-            note: word.note || midiName(word.pitchHz)
-          }))
-        }))
-      };
-    }
-
-    async function loadWordSync() {
-      try {
-        const response = await fetch("assets/lyrics_gemini_word_pitch.json", { cache: "no-store" });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        pitchData = await response.json();
-        wordSyncData = normalizePitchData(pitchData);
-        renderLyricsList();
-        if (song.readyState >= 1) hydrateChart();
-        statusText.textContent = "단어 피치 JSON을 읽었어. 마이크 권한을 허용해줘.";
-      } catch (error) {
-        wordSyncData = fallbackWordSyncData;
-        renderLyricsList();
-        if (song.readyState >= 1) hydrateChart();
-        statusText.textContent = "피치 JSON을 못 읽어서 내장 싱크를 사용 중이야. 마이크 권한을 허용해줘.";
-      }
-    }
-
-    function buildChart() {
-      if (!wordSyncData) return [];
-      return wordSyncData.lines.flatMap((line) => line.words.map((word) => ({
-        line,
-        word
-      }))).filter((entry) => Number.isFinite(entry.word.time)).map((entry) => {
-        const targetHz = Number.isFinite(entry.word.pitchHz) ? entry.word.pitchHz : 293.66;
-        return {
-          id: `${entry.line.lineIndex}-${entry.word.wordIndex}`,
-          lineIndex: entry.line.lineIndex,
-          wordIndex: entry.word.wordIndex,
-          lineText: entry.line.text,
-          word: entry.word.word,
-          time: entry.word.time,
-          hz: targetHz,
-          name: entry.word.note || midiName(targetHz),
-          state: "pending"
-        };
-      });
-    }
-
-    function hydrateChart() {
-      chart = buildChart();
-      resetGame(false);
-      updateLyricDisplay(chart[0]);
-      if (analyser) startButton.disabled = chart.length === 0;
-      statusText.textContent = pitchData
-        ? "단어 피치 JSON을 반영했어. 마이크 권한을 허용해줘."
-        : "단어 싱크를 반영했어. 마이크 권한을 허용해줘.";
+      return `${noteNames[((midi % 12) + 12) % 12]}${octave}`;
     }
 
     function centsBetween(a, b) {
       return 1200 * Math.log2(a / b);
     }
 
-    function hzToX(hz) {
-      const clamped = Math.max(minHz, Math.min(maxHz, hz));
-      return 10 + ((clamped - minHz) / (maxHz - minHz)) * 80;
+    function median(values) {
+      if (!values.length) return null;
+      const sorted = [...values].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
     }
 
-    async function enableMic() {
-      try {
-        micStream = await navigator.mediaDevices.getUserMedia({
-          audio: {
-            echoCancellation: false,
-            noiseSuppression: false,
-            autoGainControl: false
-          }
-        });
-        audioContext = new AudioContext();
-        const source = audioContext.createMediaStreamSource(micStream);
-        analyser = audioContext.createAnalyser();
-        analyser.fftSize = 2048;
-        source.connect(analyser);
-        micButton.disabled = true;
-        startButton.disabled = chart.length === 0;
-        statusText.textContent = "마이크 준비 완료. 이제 시작할 수 있어.";
-        tickMic();
-      } catch (error) {
-        statusText.textContent = "마이크 권한을 못 받았어. 브라우저 권한이나 localhost 접속을 확인해줘.";
-      }
+    function readFile(file, kind = "text") {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        kind === "dataUrl" ? reader.readAsDataURL(file) : reader.readAsText(file, "utf-8");
+      });
+    }
+
+    function setAudioFromFile(audio, file) {
+      if (!file) return "";
+      const url = URL.createObjectURL(file);
+      audio.src = url;
+      audio.load();
+      return url;
+    }
+
+    function parseLrc(text) {
+      return text.split(/\r?\n/).map((line) => {
+        const match = line.match(/^\[(\d{2}):(\d{2})\.(\d{2,3})\]\s*(.*)$/);
+        if (!match) return null;
+        const lyric = match[4].trim();
+        if (!lyric) return null;
+        return {
+          time: Number(match[1]) * 60 + Number(match[2]) + Number(`0.${match[3]}`),
+          text: lyric
+        };
+      }).filter(Boolean);
+    }
+
+    function linesFromText(text) {
+      return text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+    }
+
+    function splitWords(line) {
+      return line.split(/\s+/).filter(Boolean);
+    }
+
+    function normalizePitchJson(data) {
+      return {
+        audio: data.audio || "",
+        format: "word-pitch-v1",
+        lines: data.lines.map((line, lineIndex) => ({
+          lineIndex: line.lineIndex ?? lineIndex,
+          text: line.text,
+          words: line.words.map((w, wordIndex) => ({
+            wordIndex: w.wordIndex ?? wordIndex,
+            word: w.word,
+            time: Number(w.time),
+            pitchHz: w.pitchHz == null ? null : Number(w.pitchHz),
+            note: w.note || midiName(w.pitchHz)
+          }))
+        }))
+      };
+    }
+
+    function wordSyncFromLrcEntries(entries) {
+      return {
+        audio: "",
+        format: "word-sync-v1",
+        lines: entries.map((entry, lineIndex) => {
+          const words = splitWords(entry.text);
+          const next = entries[lineIndex + 1]?.time ?? entry.time + Math.max(1.2, words.length * 0.42);
+          const gap = (next - entry.time) / Math.max(words.length, 1);
+          return {
+            lineIndex,
+            text: entry.text,
+            words: words.map((w, wordIndex) => ({
+              wordIndex,
+              word: w,
+              time: Number((entry.time + gap * wordIndex).toFixed(3))
+            }))
+          };
+        })
+      };
+    }
+
+    function activateTab(id) {
+      document.querySelectorAll(".tab-panel").forEach((panel) => panel.classList.toggle("active", panel.id === id));
+      document.querySelectorAll(".tab-button").forEach((button) => {
+        const active = button.dataset.tab === id;
+        button.classList.toggle("active", active);
+        button.classList.toggle("secondary", !active);
+      });
+    }
+
+    document.querySelectorAll(".tab-button").forEach((button) => {
+      button.addEventListener("click", () => activateTab(button.dataset.tab));
+    });
+
+    async function enableMic(statusEl) {
+      if (app.analyser) return;
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+      });
+      app.audioContext = new AudioContext();
+      const source = app.audioContext.createMediaStreamSource(stream);
+      app.analyser = app.audioContext.createAnalyser();
+      app.analyser.fftSize = 2048;
+      source.connect(app.analyser);
+      statusEl.textContent = "마이크 준비 완료.";
+      tickMic();
     }
 
     function detectPitch(buffer, sampleRate) {
       let rms = 0;
-      for (let i = 0; i < buffer.length; i += 1) {
-        rms += buffer[i] * buffer[i];
-      }
+      for (let i = 0; i < buffer.length; i += 1) rms += buffer[i] * buffer[i];
       rms = Math.sqrt(rms / buffer.length);
-      volume = rms;
-      if (rms < 0.012) return 0;
-
+      app.volume = rms;
+      if (rms < 0.008) return 0;
       let bestOffset = -1;
       let bestCorrelation = 0;
-      const minOffset = Math.floor(sampleRate / maxHz);
-      const maxOffset = Math.floor(sampleRate / minHz);
-
+      const minOffset = Math.floor(sampleRate / 900);
+      const maxOffset = Math.floor(sampleRate / 90);
       for (let offset = minOffset; offset <= maxOffset; offset += 1) {
         let correlation = 0;
         for (let i = 0; i < buffer.length - offset; i += 1) {
@@ -580,189 +639,465 @@
           bestOffset = offset;
         }
       }
-
-      if (bestCorrelation < 0.86 || bestOffset <= 0) return 0;
-      return sampleRate / bestOffset;
+      return bestCorrelation >= 0.82 && bestOffset > 0 ? sampleRate / bestOffset : 0;
     }
 
     function tickMic() {
-      if (!analyser || !audioContext) return;
-      const buffer = new Float32Array(analyser.fftSize);
-      analyser.getFloatTimeDomainData(buffer);
-      pitch = detectPitch(buffer, audioContext.sampleRate);
-      pitchText.textContent = pitch ? `${Math.round(pitch)} Hz` : "-- Hz";
-      volumeBar.style.width = `${Math.min(100, Math.round(volume * 850))}%`;
-      voiceDot.style.opacity = pitch ? "1" : "0.25";
-      if (pitch) voiceDot.style.left = `${hzToX(pitch)}%`;
+      if (!app.analyser || !app.audioContext) return;
+      const buffer = new Float32Array(app.analyser.fftSize);
+      app.analyser.getFloatTimeDomainData(buffer);
+      app.pitch = detectPitch(buffer, app.audioContext.sampleRate);
+      $("pitchText").textContent = app.pitch ? `${Math.round(app.pitch)} Hz` : "-- Hz";
+      $("capturePitchText").textContent = app.pitch ? `${Math.round(app.pitch)} Hz` : "-- Hz";
+      $("volumeBar").style.width = `${Math.min(100, Math.round(app.volume * 850))}%`;
+      $("captureVolumeBar").style.width = `${Math.min(100, Math.round(app.volume * 850))}%`;
+      if (app.pitch) $("voiceDot").style.left = `${pitchToX(app.pitch)}%`;
+      $("voiceDot").style.opacity = app.pitch ? "1" : "0.25";
       requestAnimationFrame(tickMic);
     }
 
-    async function startGame() {
-      if (!audioContext || !analyser || chart.length === 0) return;
-      if (audioContext.state === "suspended") await audioContext.resume();
-      resetGame(false);
-      playing = true;
-      song.currentTime = 0;
-      await song.play();
-      statusText.textContent = "가사 노트가 판정 구간에 들어올 때 맞춰!";
-      rafId = requestAnimationFrame(gameLoop);
+    function pitchToX(hz) {
+      const min = 90;
+      const max = 900;
+      const clamped = Math.max(min, Math.min(max, hz));
+      return 10 + ((clamped - min) / (max - min)) * 80;
     }
 
-    function resetGame(resetSong = true) {
-      playing = false;
-      cancelAnimationFrame(rafId);
-      score = 0;
-      combo = 0;
-      judged = 0;
-      hits = 0;
-      chart.forEach((note) => note.state = "pending");
-      noteEls.forEach((el) => el.remove());
-      noteEls.clear();
-      lyricEls.forEach((el) => el.classList.remove("active"));
-      targetText.textContent = "-- Hz";
-      if (chart.length) {
-        updateLyricDisplay(chart[0]);
-      } else {
-        nowLyric.textContent = "음악 정보를 읽는 중...";
+    $("gameAudioFile").addEventListener("change", (event) => {
+      app.gameAudioUrl = setAudioFromFile($("gameAudio"), event.target.files[0]);
+      buildGameIfReady();
+    });
+
+    $("gamePitchFile").addEventListener("change", async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      app.gameData = normalizePitchJson(JSON.parse(await readFile(file)));
+      buildGameIfReady();
+    });
+
+    $("gameLrcFile").addEventListener("change", async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const entries = parseLrc(await readFile(file));
+      if (!app.gameData && entries.length) app.gameData = wordSyncFromLrcEntries(entries);
+      buildGameIfReady();
+    });
+
+    $("demoButton").addEventListener("click", async () => {
+      $("gameAudio").src = "assets/music_from_Gemini_for_game.mp3";
+      $("gameAudio").load();
+      const response = await fetch("assets/lyrics_gemini_word_pitch.json", { cache: "no-store" });
+      app.gameData = normalizePitchJson(await response.json());
+      buildGameIfReady();
+    });
+
+    $("micButton").addEventListener("click", async () => {
+      try {
+        await enableMic($("gameStatus"));
+        $("startGameButton").disabled = !app.gameChart.length;
+      } catch {
+        $("gameStatus").textContent = "마이크 권한을 못 받았어.";
       }
-      updateStats();
-      if (resetSong) {
-        song.pause();
-        song.currentTime = 0;
-        statusText.textContent = analyser ? "리셋 완료. 다시 시작할 수 있어." : "마이크 권한을 먼저 허용해줘.";
+    });
+
+    function buildGameIfReady() {
+      if (!app.gameData) {
+        $("gameStatus").textContent = "피치 JSON 또는 LRC를 넣어줘.";
+        return;
       }
+      app.gameChart = app.gameData.lines.flatMap((line) => line.words.map((w) => ({
+        id: `${line.lineIndex}-${w.wordIndex}`,
+        line,
+        lineIndex: line.lineIndex,
+        wordIndex: w.wordIndex,
+        word: w.word,
+        time: Number(w.time),
+        hz: Number.isFinite(w.pitchHz) ? Number(w.pitchHz) : 293.66,
+        note: w.note || midiName(w.pitchHz),
+        state: "pending"
+      }))).filter((n) => Number.isFinite(n.time));
+      app.noteEls.forEach((el) => el.remove());
+      app.noteEls.clear();
+      renderLyric(app.gameChart[0]);
+      $("startGameButton").disabled = !app.analyser || !app.gameChart.length;
+      $("gameStatus").textContent = `${app.gameChart.length}개 단어 노트 준비 완료.`;
     }
+
+    async function startGame() {
+      if (!app.gameChart.length || !app.analyser) return;
+      if (app.audioContext.state === "suspended") await app.audioContext.resume();
+      app.gameChart.forEach((n) => n.state = "pending");
+      app.noteEls.forEach((el) => el.remove());
+      app.noteEls.clear();
+      app.score = app.combo = app.hits = app.judged = 0;
+      $("score").textContent = "0";
+      $("combo").textContent = "0";
+      $("accuracy").textContent = "0%";
+      $("gameAudio").currentTime = 0;
+      await $("gameAudio").play();
+      app.playing = true;
+      requestAnimationFrame(gameLoop);
+    }
+
+    $("startGameButton").addEventListener("click", startGame);
+    $("resetGameButton").addEventListener("click", () => {
+      app.playing = false;
+      $("gameAudio").pause();
+      $("gameAudio").currentTime = 0;
+      buildGameIfReady();
+    });
 
     function gameLoop() {
-      if (!playing) return;
-      const now = song.currentTime;
-      const height = playfield.clientHeight;
-      const hitY = height - 118;
+      if (!app.playing) return;
+      const now = $("gameAudio").currentTime;
+      const playfield = $("playfield");
+      const hitY = playfield.clientHeight - 118;
       let nearest = null;
-      let activeLineIndex = -1;
-      let displayNote = null;
+      let display = null;
+      const travel = 3.1;
+      const hitWindow = 0.34;
+      const tolerance = 180;
 
-      chart.forEach((note) => {
+      app.gameChart.forEach((note) => {
         const dt = note.time - now;
-        if (dt < -1.0) {
+        if (dt < -1) {
           removeNote(note);
           return;
         }
-        if (dt > travelTime) return;
-
-        const y = hitY - (dt / travelTime) * (hitY + 78);
+        if (dt > travel) return;
+        const y = hitY - (dt / travel) * (hitY + 78);
         const el = ensureNote(note);
-        el.style.left = `${hzToX(note.hz)}%`;
+        el.style.left = `${pitchToX(note.hz)}%`;
         el.style.top = `${y}px`;
-
-        if (Math.abs(dt) < 1.1) {
-          activeLineIndex = note.lineIndex;
-          displayNote = note;
-        }
-
-        if (note.state === "pending" && Math.abs(dt) < hitWindow) {
-          nearest = note;
-        }
-
+        if (Math.abs(dt) < 1.1) display = note;
+        if (note.state === "pending" && Math.abs(dt) < hitWindow) nearest = note;
         if (note.state === "pending" && dt < -hitWindow) {
           note.state = "miss";
           el.classList.add("miss");
-          combo = 0;
-          judged += 1;
-          updateStats();
+          app.combo = 0;
+          app.judged += 1;
+          updateScore();
         }
       });
 
       if (nearest) {
-        updateLyricDisplay(nearest);
-        targetText.textContent = `${nearest.name} / ${Math.round(nearest.hz)} Hz`;
-        if (pitch && Math.abs(centsBetween(pitch, nearest.hz)) <= pitchToleranceCents) {
+        renderLyric(nearest);
+        $("targetText").textContent = `${nearest.note} / ${Math.round(nearest.hz)} Hz`;
+        if (app.pitch && Math.abs(centsBetween(app.pitch, nearest.hz)) <= tolerance) {
           nearest.state = "hit";
-          const el = noteEls.get(nearest.id);
-          if (el) el.classList.add("hit");
-          hits += 1;
-          judged += 1;
-          combo += 1;
-          const centsOff = Math.abs(centsBetween(pitch, nearest.hz));
-          score += (centsOff <= 80 ? 180 : 120) + combo * 10;
-          updateStats();
+          app.noteEls.get(nearest.id)?.classList.add("hit");
+          app.hits += 1;
+          app.judged += 1;
+          app.combo += 1;
+          const off = Math.abs(centsBetween(app.pitch, nearest.hz));
+          app.score += (off <= 80 ? 180 : 120) + app.combo * 10;
+          updateScore();
         }
       } else {
-        const next = chart.find((note) => note.state === "pending" && note.time >= now);
-        targetText.textContent = next ? `${next.name} / ${Math.round(next.hz)} Hz` : "-- Hz";
-        if (displayNote) updateLyricDisplay(displayNote);
-        if (next && next.time - now < 2) updateLyricDisplay(next);
+        const next = app.gameChart.find((n) => n.state === "pending" && n.time >= now);
+        $("targetText").textContent = next ? `${next.note} / ${Math.round(next.hz)} Hz` : "-- Hz";
+        if (display) renderLyric(display);
+        if (next && next.time - now < 2) renderLyric(next);
       }
 
-      lyricEls.forEach((el, index) => el.classList.toggle("active", index === activeLineIndex));
-
-      if (song.ended || now > chart[chart.length - 1].time + 2) {
-        playing = false;
-        statusText.textContent = `끝! ${hits}/${judged || chart.length}개 성공. 다음엔 싱크를 더 맞춰보자.`;
-        song.pause();
+      const last = app.gameChart[app.gameChart.length - 1];
+      if ($("gameAudio").ended || now > last.time + 2) {
+        app.playing = false;
+        $("gameStatus").textContent = `끝! ${app.hits}/${app.judged || app.gameChart.length}개 성공`;
         return;
       }
-
-      rafId = requestAnimationFrame(gameLoop);
+      requestAnimationFrame(gameLoop);
     }
 
     function ensureNote(note) {
-      if (noteEls.has(note.id)) return noteEls.get(note.id);
+      if (app.noteEls.has(note.id)) return app.noteEls.get(note.id);
       const el = document.createElement("div");
-      el.className = "lyric-note";
-      el.textContent = `${note.word} ${note.name}`;
-      playfield.appendChild(el);
-      noteEls.set(note.id, el);
+      el.className = "note";
+      el.textContent = `${note.word} ${note.note}`;
+      $("playfield").appendChild(el);
+      app.noteEls.set(note.id, el);
       return el;
     }
 
-    function updateLyricDisplay(note) {
-      if (!wordSyncData || !note) {
-        nowLyric.textContent = "준비 완료. 게임 시작을 눌러줘.";
+    function removeNote(note) {
+      const el = app.noteEls.get(note.id);
+      if (!el) return;
+      el.remove();
+      app.noteEls.delete(note.id);
+    }
+
+    function renderLyric(note) {
+      if (!note) {
+        $("lyricDisplay").textContent = "게임 정보를 기다리는 중...";
         return;
       }
-      const line = wordSyncData.lines[note.lineIndex];
-      nowLyric.innerHTML = "";
-      line.words.forEach((word) => {
+      $("lyricDisplay").innerHTML = "";
+      note.line.words.forEach((wordItem) => {
         const span = document.createElement("span");
         span.className = "lyric-word";
-        span.textContent = word.word;
-        span.classList.toggle("done", word.wordIndex < note.wordIndex);
-        span.classList.toggle("active", word.wordIndex === note.wordIndex);
-        nowLyric.appendChild(span);
-        nowLyric.append(" ");
+        span.textContent = wordItem.word;
+        span.classList.toggle("done", wordItem.wordIndex < note.wordIndex);
+        span.classList.toggle("active", wordItem.wordIndex === note.wordIndex);
+        $("lyricDisplay").append(span, " ");
       });
     }
 
-    function removeNote(note) {
-      const el = noteEls.get(note.id);
-      if (!el) return;
-      el.remove();
-      noteEls.delete(note.id);
+    function updateScore() {
+      $("score").textContent = app.score.toString();
+      $("combo").textContent = app.combo.toString();
+      $("accuracy").textContent = app.judged ? `${Math.round((app.hits / app.judged) * 100)}%` : "0%";
     }
 
-    function updateStats() {
-      scoreText.textContent = score.toString();
-      comboText.textContent = combo.toString();
-      accuracyText.textContent = judged ? `${Math.round((hits / judged) * 100)}%` : "0%";
+    function lrcRefresh() {
+      lrc.lines = linesFromText($("lrcLyricsInput").value);
+      if (lrc.times.length !== lrc.lines.length) lrc.times = Array(lrc.lines.length).fill(null);
+      lrc.index = Math.min(lrc.index, Math.max(0, lrc.lines.length - 1));
+      $("lrcCurrentLine").textContent = lrc.lines[lrc.index] || "가사를 입력해줘.";
+      $("lrcOutput").value = lrc.lines.map((line, i) => `[${lrc.times[i] == null ? "--:--.--" : formatTime(lrc.times[i])}] ${line}`).join("\n");
     }
 
-    loadWordSync();
-    song.addEventListener("loadedmetadata", () => {
-      if (wordSyncData) hydrateChart();
+    $("lrcAudioFile").addEventListener("change", (e) => setAudioFromFile($("lrcAudio"), e.target.files[0]));
+    $("lrcLyricsInput").addEventListener("input", lrcRefresh);
+    $("lrcStartButton").addEventListener("click", async () => { $("lrcAudio").currentTime = 0; await $("lrcAudio").play(); lrc.index = 0; lrcRefresh(); });
+    $("lrcTapButton").addEventListener("click", tapLrc);
+    $("lrcUndoButton").addEventListener("click", () => {
+      const last = lrc.history.pop();
+      if (!last) return;
+      lrc.times[last.index] = last.previous;
+      lrc.index = last.index;
+      lrcRefresh();
     });
-    song.addEventListener("canplay", () => {
-      if (wordSyncData && chart.length === 0) hydrateChart();
+
+    function tapLrc() {
+      lrcRefresh();
+      if (!lrc.lines.length) return;
+      const previous = lrc.times[lrc.index];
+      lrc.times[lrc.index] = $("lrcAudio").currentTime;
+      lrc.history.push({ index: lrc.index, previous });
+      lrc.index = Math.min(lrc.index + 1, lrc.lines.length - 1);
+      lrcRefresh();
+      $("lrcStatus").textContent = `${formatTime($("lrcAudio").currentTime)} 기록`;
+    }
+
+    function wordRefresh() {
+      const parsed = parseLrc($("wordLyricsInput").value);
+      word.lines = parsed.length ? parsed.map((e) => e.text) : linesFromText($("wordLyricsInput").value);
+      if (!word.units.length || word.units.map((u) => u.word).join(" ") !== word.lines.flatMap(splitWords).join(" ")) {
+        word.units = word.lines.flatMap((line, lineIndex) => splitWords(line).map((w, wordIndex) => ({ lineIndex, wordIndex, line, word: w, time: null })));
+      }
+      word.index = Math.min(word.index, Math.max(0, word.units.length - 1));
+      renderWordPreview();
+      $("wordOutput").value = JSON.stringify(wordOutputData(), null, 2);
+    }
+
+    function renderWordPreview() {
+      const active = word.units[word.index];
+      if (!active) {
+        $("wordPreview").textContent = "가사를 입력해줘.";
+        return;
+      }
+      $("wordPreview").innerHTML = "";
+      word.units.filter((u) => u.lineIndex === active.lineIndex).forEach((unit) => {
+        const span = document.createElement("span");
+        span.className = "word-chip";
+        span.textContent = unit.word;
+        span.classList.toggle("done", unit.time != null);
+        span.classList.toggle("active", unit === active);
+        $("wordPreview").append(span, " ");
+      });
+    }
+
+    function wordOutputData() {
+      return {
+        audio: "",
+        format: "word-sync-v1",
+        lines: word.lines.map((line, lineIndex) => ({
+          lineIndex,
+          text: line,
+          words: word.units.filter((u) => u.lineIndex === lineIndex).map((u) => ({
+            wordIndex: u.wordIndex,
+            word: u.word,
+            time: u.time == null ? null : Number(u.time.toFixed(3))
+          }))
+        }))
+      };
+    }
+
+    $("wordAudioFile").addEventListener("change", (e) => setAudioFromFile($("wordAudio"), e.target.files[0]));
+    $("wordLrcFile").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      $("wordLyricsInput").value = await readFile(file);
+      word.units = [];
+      wordRefresh();
     });
-    micButton.addEventListener("click", enableMic);
-    startButton.addEventListener("click", startGame);
-    resetButton.addEventListener("click", () => resetGame(true));
-    song.addEventListener("pause", () => {
-      if (playing && !song.ended) {
-        playing = false;
-        statusText.textContent = "일시정지됨. 게임 시작을 누르면 처음부터 다시 시작해.";
+    $("wordLyricsInput").addEventListener("input", () => { word.units = []; wordRefresh(); });
+    $("wordStartButton").addEventListener("click", async () => { $("wordAudio").currentTime = 0; await $("wordAudio").play(); word.index = 0; wordRefresh(); });
+    $("wordTapButton").addEventListener("click", tapWord);
+    $("wordUndoButton").addEventListener("click", () => {
+      const last = word.history.pop();
+      if (!last) return;
+      word.units[last.index].time = last.previous;
+      word.index = last.index;
+      wordRefresh();
+    });
+
+    function tapWord() {
+      wordRefresh();
+      if (!word.units.length) return;
+      const previous = word.units[word.index].time;
+      word.units[word.index].time = $("wordAudio").currentTime;
+      word.history.push({ index: word.index, previous });
+      word.index = Math.min(word.index + 1, word.units.length - 1);
+      wordRefresh();
+      $("wordStatus").textContent = `${formatTime($("wordAudio").currentTime)} 기록`;
+    }
+
+    $("pitchAudioFile").addEventListener("change", (e) => setAudioFromFile($("pitchAudio"), e.target.files[0]));
+    $("pitchSyncFile").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      cap.data = JSON.parse(await readFile(file));
+      cap.units = cap.data.lines.flatMap((line) => line.words.map((w) => ({ line, ...w, samples: [], pitchHz: null }))).filter((u) => Number.isFinite(u.time));
+      cap.units.forEach((u, i) => u.endTime = cap.units[i + 1]?.time ?? u.time + 0.65);
+      cap.index = 0;
+      pitchRefresh();
+      $("pitchStartButton").disabled = !app.analyser;
+      $("pitchSaveButton").disabled = !app.analyser;
+      $("pitchStatus").textContent = `${cap.units.length}개 단어 준비 완료.`;
+    });
+
+    $("pitchMicButton").addEventListener("click", async () => {
+      try {
+        await enableMic($("pitchStatus"));
+        $("pitchStartButton").disabled = !cap.units.length;
+        $("pitchSaveButton").disabled = !cap.units.length;
+      } catch {
+        $("pitchStatus").textContent = "마이크 권한을 못 받았어.";
       }
     });
+
+    $("pitchStartButton").addEventListener("click", async () => {
+      if (!cap.units.length || !app.analyser) return;
+      if (app.audioContext.state === "suspended") await app.audioContext.resume();
+      cap.units.forEach((u) => { u.samples = []; u.pitchHz = null; });
+      cap.capturing = true;
+      $("pitchAudio").currentTime = Math.max(0, cap.units[0].time - 1.2);
+      await $("pitchAudio").play();
+      $("pitchStatus").textContent = "캡처 중. 멜로디를 허밍해줘.";
+      pitchRefresh();
+    });
+
+    $("pitchSaveButton").addEventListener("click", () => {
+      if (!app.pitch || !cap.units.length) return;
+      const unit = cap.units[cap.index];
+      unit.samples.push(app.pitch);
+      unit.pitchHz = median(unit.samples);
+      pitchRefresh();
+    });
+
+    $("pitchResetButton").addEventListener("click", () => {
+      cap.capturing = false;
+      cap.units.forEach((u) => { u.samples = []; u.pitchHz = null; });
+      pitchRefresh();
+    });
+
+    function pitchTick() {
+      if (cap.capturing && cap.units.length) {
+        const now = $("pitchAudio").currentTime;
+        let idx = cap.units.findIndex((u) => now >= u.time && now < u.endTime);
+        if (idx === -1) idx = cap.units.findIndex((u) => u.time > now);
+        if (idx >= 0) cap.index = idx;
+        if (app.pitch && idx >= 0 && now >= cap.units[idx].time && now < cap.units[idx].endTime) {
+          cap.units[idx].samples.push(app.pitch);
+          cap.units[idx].pitchHz = median(cap.units[idx].samples);
+        }
+        const last = cap.units[cap.units.length - 1];
+        if (now > last.endTime + 0.8) {
+          cap.capturing = false;
+          $("pitchAudio").pause();
+          $("pitchStatus").textContent = "캡처 완료.";
+        }
+        pitchRefresh();
+      }
+      requestAnimationFrame(pitchTick);
+    }
+
+    function pitchOutputData() {
+      if (!cap.data) return { format: "word-pitch-v1", lines: [] };
+      return {
+        audio: "",
+        format: "word-pitch-v1",
+        lines: cap.data.lines.map((line) => ({
+          lineIndex: line.lineIndex,
+          text: line.text,
+          words: line.words.map((w) => {
+            const u = cap.units.find((unit) => unit.lineIndex === line.lineIndex && unit.wordIndex === w.wordIndex);
+            const hz = u?.pitchHz ? Number(u.pitchHz.toFixed(2)) : null;
+            return {
+              wordIndex: w.wordIndex,
+              word: w.word,
+              time: w.time,
+              pitchHz: hz,
+              note: hz ? midiName(hz) : null,
+              sampleCount: u?.samples.length ?? 0
+            };
+          })
+        }))
+      };
+    }
+
+    function pitchRefresh() {
+      const active = cap.units[cap.index];
+      if (!active) {
+        $("pitchPreview").textContent = "word-sync JSON을 넣어줘.";
+      } else {
+        $("pitchPreview").innerHTML = "";
+        cap.units.filter((u) => u.lineIndex === active.lineIndex).forEach((u) => {
+          const span = document.createElement("span");
+          span.className = "word-chip";
+          span.textContent = u.word;
+          span.classList.toggle("done", Boolean(u.pitchHz));
+          span.classList.toggle("active", u === active);
+          $("pitchPreview").append(span, " ");
+        });
+      }
+      $("pitchOutput").value = JSON.stringify(pitchOutputData(), null, 2);
+    }
+
+    function downloadText(filename, text, type = "text/plain;charset=utf-8") {
+      const blob = new Blob([text], { type });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function copyText(text) {
+      await navigator.clipboard.writeText(text);
+    }
+
+    $("lrcCopyButton").addEventListener("click", () => copyText($("lrcOutput").value));
+    $("lrcDownloadButton").addEventListener("click", () => downloadText("lyrics.lrc", $("lrcOutput").value));
+    $("wordCopyButton").addEventListener("click", () => copyText($("wordOutput").value));
+    $("wordDownloadButton").addEventListener("click", () => downloadText("word_sync.json", $("wordOutput").value, "application/json;charset=utf-8"));
+    $("pitchCopyButton").addEventListener("click", () => copyText($("pitchOutput").value));
+    $("pitchDownloadButton").addEventListener("click", () => downloadText("word_pitch.json", $("pitchOutput").value, "application/json;charset=utf-8"));
+
+    document.addEventListener("keydown", (event) => {
+      if (document.activeElement.matches("textarea,input")) return;
+      if (event.code !== "Space") return;
+      event.preventDefault();
+      if ($("lrc").classList.contains("active")) tapLrc();
+      if ($("word").classList.contains("active")) tapWord();
+    });
+
+    lrcRefresh();
+    wordRefresh();
+    pitchRefresh();
+    pitchTick();
   </script>
 </body>
 </html>
