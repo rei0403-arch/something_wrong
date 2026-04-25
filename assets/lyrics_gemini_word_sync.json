@@ -1,0 +1,476 @@
+{
+  "audio": "assets/music_from_Gemini_for_game.mp3",
+  "format": "word-sync-v1",
+  "lines": [
+    {
+      "lineIndex": 0,
+      "text": "Lights on, grid is wide",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Lights",
+          "time": 16.181
+        },
+        {
+          "wordIndex": 1,
+          "word": "on,",
+          "time": 17.105
+        },
+        {
+          "wordIndex": 2,
+          "word": "grid",
+          "time": 17.911
+        },
+        {
+          "wordIndex": 3,
+          "word": "is",
+          "time": 18.455
+        },
+        {
+          "wordIndex": 4,
+          "word": "wide",
+          "time": 18.973
+        }
+      ]
+    },
+    {
+      "lineIndex": 1,
+      "text": "Something new on every side",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Something",
+          "time": 20.055
+        },
+        {
+          "wordIndex": 1,
+          "word": "new",
+          "time": 21.054
+        },
+        {
+          "wordIndex": 2,
+          "word": "on",
+          "time": 21.346
+        },
+        {
+          "wordIndex": 3,
+          "word": "every",
+          "time": 21.898
+        },
+        {
+          "wordIndex": 4,
+          "word": "side",
+          "time": 22.797
+        }
+      ]
+    },
+    {
+      "lineIndex": 2,
+      "text": "Clicking into place",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Clicking",
+          "time": 24.108
+        },
+        {
+          "wordIndex": 1,
+          "word": "into",
+          "time": 24.959
+        },
+        {
+          "wordIndex": 2,
+          "word": "place",
+          "time": 25.853
+        }
+      ]
+    },
+    {
+      "lineIndex": 3,
+      "text": "Finding rhythm, finding space",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Finding",
+          "time": 28.068
+        },
+        {
+          "wordIndex": 1,
+          "word": "rhythm,",
+          "time": 29.042
+        },
+        {
+          "wordIndex": 2,
+          "word": "finding",
+          "time": 29.85
+        },
+        {
+          "wordIndex": 3,
+          "word": "space",
+          "time": 30.795
+        }
+      ]
+    },
+    {
+      "lineIndex": 4,
+      "text": "Clicking into place a place",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Clicking",
+          "time": 32.02
+        },
+        {
+          "wordIndex": 1,
+          "word": "into",
+          "time": 33.033
+        },
+        {
+          "wordIndex": 2,
+          "word": "place",
+          "time": 33.872
+        },
+        {
+          "wordIndex": 3,
+          "word": "a",
+          "time": 34.287
+        },
+        {
+          "wordIndex": 4,
+          "word": "place",
+          "time": 34.831
+        }
+      ]
+    },
+    {
+      "lineIndex": 5,
+      "text": "Finding rhythm, finding space",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Finding",
+          "time": 36.029
+        },
+        {
+          "wordIndex": 1,
+          "word": "rhythm,",
+          "time": 37.049
+        },
+        {
+          "wordIndex": 2,
+          "word": "finding",
+          "time": 37.821
+        },
+        {
+          "wordIndex": 3,
+          "word": "space",
+          "time": 38.78
+        }
+      ]
+    },
+    {
+      "lineIndex": 6,
+      "text": "No rules written, just a glow",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "No",
+          "time": 40.071
+        },
+        {
+          "wordIndex": 1,
+          "word": "rules",
+          "time": 40.608
+        },
+        {
+          "wordIndex": 2,
+          "word": "written,",
+          "time": 41.109
+        },
+        {
+          "wordIndex": 3,
+          "word": "just",
+          "time": 41.841
+        },
+        {
+          "wordIndex": 4,
+          "word": "a",
+          "time": 42.39
+        },
+        {
+          "wordIndex": 5,
+          "word": "glow",
+          "time": 42.866
+        }
+      ]
+    },
+    {
+      "lineIndex": 7,
+      "text": "Ready for the green light, go",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Ready",
+          "time": 44.058
+        },
+        {
+          "wordIndex": 1,
+          "word": "for",
+          "time": 44.345
+        },
+        {
+          "wordIndex": 2,
+          "word": "the",
+          "time": 44.833
+        },
+        {
+          "wordIndex": 3,
+          "word": "green",
+          "time": 45.153
+        },
+        {
+          "wordIndex": 4,
+          "word": "light,",
+          "time": 45.615
+        },
+        {
+          "wordIndex": 5,
+          "word": "go",
+          "time": 46.063
+        }
+      ]
+    },
+    {
+      "lineIndex": 8,
+      "text": "Jump the gap and take the prize",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Jump",
+          "time": 48.079
+        },
+        {
+          "wordIndex": 1,
+          "word": "the",
+          "time": 48.546
+        },
+        {
+          "wordIndex": 2,
+          "word": "gap",
+          "time": 48.859
+        },
+        {
+          "wordIndex": 3,
+          "word": "and",
+          "time": 49.32
+        },
+        {
+          "wordIndex": 4,
+          "word": "take",
+          "time": 49.853
+        },
+        {
+          "wordIndex": 5,
+          "word": "the",
+          "time": 50.359
+        },
+        {
+          "wordIndex": 6,
+          "word": "prize",
+          "time": 50.877
+        }
+      ]
+    },
+    {
+      "lineIndex": 9,
+      "text": "Pixel fire in our eyes",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Pixel",
+          "time": 52.103
+        },
+        {
+          "wordIndex": 1,
+          "word": "fire",
+          "time": 52.846
+        },
+        {
+          "wordIndex": 2,
+          "word": "in",
+          "time": 53.534
+        },
+        {
+          "wordIndex": 3,
+          "word": "our",
+          "time": 53.927
+        },
+        {
+          "wordIndex": 4,
+          "word": "eyes",
+          "time": 54.549
+        }
+      ]
+    },
+    {
+      "lineIndex": 10,
+      "text": "Starting up the grand design",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Starting",
+          "time": 56.147
+        },
+        {
+          "wordIndex": 1,
+          "word": "up",
+          "time": 56.576
+        },
+        {
+          "wordIndex": 2,
+          "word": "the",
+          "time": 56.876
+        },
+        {
+          "wordIndex": 3,
+          "word": "grand",
+          "time": 57.14
+        },
+        {
+          "wordIndex": 4,
+          "word": "design",
+          "time": 57.339
+        }
+      ]
+    },
+    {
+      "lineIndex": 11,
+      "text": "Watch the colors fall in line",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Watch",
+          "time": 58.403
+        },
+        {
+          "wordIndex": 1,
+          "word": "the",
+          "time": 58.678
+        },
+        {
+          "wordIndex": 2,
+          "word": "colors",
+          "time": 58.92
+        },
+        {
+          "wordIndex": 3,
+          "word": "fall",
+          "time": 59.157
+        },
+        {
+          "wordIndex": 4,
+          "word": "in",
+          "time": 59.346
+        },
+        {
+          "wordIndex": 5,
+          "word": "line",
+          "time": 59.763
+        }
+      ]
+    },
+    {
+      "lineIndex": 12,
+      "text": "Play it out and find the way",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Play",
+          "time": 60.261
+        },
+        {
+          "wordIndex": 1,
+          "word": "it",
+          "time": 60.47
+        },
+        {
+          "wordIndex": 2,
+          "word": "out",
+          "time": 60.831
+        },
+        {
+          "wordIndex": 3,
+          "word": "and",
+          "time": 61.05
+        },
+        {
+          "wordIndex": 4,
+          "word": "find",
+          "time": 61.239
+        },
+        {
+          "wordIndex": 5,
+          "word": "the",
+          "time": 61.425
+        },
+        {
+          "wordIndex": 6,
+          "word": "way",
+          "time": 61.59
+        }
+      ]
+    },
+    {
+      "lineIndex": 13,
+      "text": "Turning midnight into day",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Turning",
+          "time": 62.061
+        },
+        {
+          "wordIndex": 1,
+          "word": "midnight",
+          "time": 62.572
+        },
+        {
+          "wordIndex": 2,
+          "word": "into",
+          "time": 63.092
+        },
+        {
+          "wordIndex": 3,
+          "word": "day",
+          "time": 63.794
+        }
+      ]
+    },
+    {
+      "lineIndex": 14,
+      "text": "Turning midnight into day",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Turning",
+          "time": 64.535
+        },
+        {
+          "wordIndex": 1,
+          "word": "midnight",
+          "time": 65.083
+        },
+        {
+          "wordIndex": 2,
+          "word": "into",
+          "time": 65.614
+        },
+        {
+          "wordIndex": 3,
+          "word": "day",
+          "time": 66.063
+        }
+      ]
+    }
+  ]
+}

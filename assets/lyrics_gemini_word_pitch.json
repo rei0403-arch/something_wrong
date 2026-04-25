@@ -1,0 +1,705 @@
+{
+  "audio": "assets/music_from_Gemini_for_game.mp3",
+  "format": "word-pitch-v1",
+  "sourceSync": "assets/lyrics_gemini_word_sync.json",
+  "lines": [
+    {
+      "lineIndex": 0,
+      "text": "Lights on, grid is wide",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Lights",
+          "time": 16.181,
+          "pitchHz": 310.56,
+          "note": "D#4",
+          "sampleCount": 33
+        },
+        {
+          "wordIndex": 1,
+          "word": "on,",
+          "time": 17.105,
+          "pitchHz": 302.05,
+          "note": "D4",
+          "sampleCount": 32
+        },
+        {
+          "wordIndex": 2,
+          "word": "grid",
+          "time": 17.911,
+          "pitchHz": 279.11,
+          "note": "C#4",
+          "sampleCount": 13
+        },
+        {
+          "wordIndex": 3,
+          "word": "is",
+          "time": 18.455,
+          "pitchHz": 288.24,
+          "note": "D4",
+          "sampleCount": 37
+        },
+        {
+          "wordIndex": 4,
+          "word": "wide",
+          "time": 18.973,
+          "pitchHz": 288.24,
+          "note": "D4",
+          "sampleCount": 35
+        }
+      ]
+    },
+    {
+      "lineIndex": 1,
+      "text": "Something new on every side",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Something",
+          "time": 20.055,
+          "pitchHz": 115.75,
+          "note": "A#2",
+          "sampleCount": 53
+        },
+        {
+          "wordIndex": 1,
+          "word": "new",
+          "time": 21.054,
+          "pitchHz": 197.76,
+          "note": "G3",
+          "sampleCount": 13
+        },
+        {
+          "wordIndex": 2,
+          "word": "on",
+          "time": 21.346,
+          "pitchHz": 117.6,
+          "note": "A#2",
+          "sampleCount": 40
+        },
+        {
+          "wordIndex": 3,
+          "word": "every",
+          "time": 21.898,
+          "pitchHz": 231.93,
+          "note": "A#3",
+          "sampleCount": 54
+        },
+        {
+          "wordIndex": 4,
+          "word": "side",
+          "time": 22.797,
+          "pitchHz": 190.91,
+          "note": "G3",
+          "sampleCount": 44
+        }
+      ]
+    },
+    {
+      "lineIndex": 2,
+      "text": "Clicking into place",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Clicking",
+          "time": 24.108,
+          "pitchHz": 304.14,
+          "note": "D#4",
+          "sampleCount": 41
+        },
+        {
+          "wordIndex": 1,
+          "word": "into",
+          "time": 24.959,
+          "pitchHz": 306.25,
+          "note": "D#4",
+          "sampleCount": 53
+        },
+        {
+          "wordIndex": 2,
+          "word": "place",
+          "time": 25.853,
+          "pitchHz": 291.09,
+          "note": "D4",
+          "sampleCount": 40
+        }
+      ]
+    },
+    {
+      "lineIndex": 3,
+      "text": "Finding rhythm, finding space",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Finding",
+          "time": 28.068,
+          "pitchHz": 119.84,
+          "note": "A#2",
+          "sampleCount": 53
+        },
+        {
+          "wordIndex": 1,
+          "word": "rhythm,",
+          "time": 29.042,
+          "pitchHz": 120.16,
+          "note": "B2",
+          "sampleCount": 49
+        },
+        {
+          "wordIndex": 2,
+          "word": "finding",
+          "time": 29.85,
+          "pitchHz": 205.12,
+          "note": "G#3",
+          "sampleCount": 56
+        },
+        {
+          "wordIndex": 3,
+          "word": "space",
+          "time": 30.795,
+          "pitchHz": 133.23,
+          "note": "C3",
+          "sampleCount": 39
+        }
+      ]
+    },
+    {
+      "lineIndex": 4,
+      "text": "Clicking into place a place",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Clicking",
+          "time": 32.02,
+          "pitchHz": 156.38,
+          "note": "D#3",
+          "sampleCount": 43
+        },
+        {
+          "wordIndex": 1,
+          "word": "into",
+          "time": 33.033,
+          "pitchHz": 302.05,
+          "note": "D4",
+          "sampleCount": 47
+        },
+        {
+          "wordIndex": 2,
+          "word": "place",
+          "time": 33.872,
+          "pitchHz": 344.53,
+          "note": "F4",
+          "sampleCount": 27
+        },
+        {
+          "wordIndex": 3,
+          "word": "a",
+          "time": 34.287,
+          "pitchHz": 158.06,
+          "note": "D#3",
+          "sampleCount": 31
+        },
+        {
+          "wordIndex": 4,
+          "word": "place",
+          "time": 34.831,
+          "pitchHz": 292.05,
+          "note": "D4",
+          "sampleCount": 46
+        }
+      ]
+    },
+    {
+      "lineIndex": 5,
+      "text": "Finding rhythm, finding space",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Finding",
+          "time": 36.029,
+          "pitchHz": 117.91,
+          "note": "A#2",
+          "sampleCount": 58
+        },
+        {
+          "wordIndex": 1,
+          "word": "rhythm,",
+          "time": 37.049,
+          "pitchHz": 121.82,
+          "note": "B2",
+          "sampleCount": 56
+        },
+        {
+          "wordIndex": 2,
+          "word": "finding",
+          "time": 37.821,
+          "pitchHz": 273.91,
+          "note": "C#4",
+          "sampleCount": 57
+        },
+        {
+          "wordIndex": 3,
+          "word": "space",
+          "time": 38.78,
+          "pitchHz": 136.11,
+          "note": "C#3",
+          "sampleCount": 46
+        }
+      ]
+    },
+    {
+      "lineIndex": 6,
+      "text": "No rules written, just a glow",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "No",
+          "time": 40.071,
+          "pitchHz": 298.99,
+          "note": "D4",
+          "sampleCount": 26
+        },
+        {
+          "wordIndex": 1,
+          "word": "rules",
+          "time": 40.608,
+          "pitchHz": 157.5,
+          "note": "D#3",
+          "sampleCount": 37
+        },
+        {
+          "wordIndex": 2,
+          "word": "written,",
+          "time": 41.109,
+          "pitchHz": 156.94,
+          "note": "D#3",
+          "sampleCount": 49
+        },
+        {
+          "wordIndex": 3,
+          "word": "just",
+          "time": 41.841,
+          "pitchHz": 315,
+          "note": "D#4",
+          "sampleCount": 29
+        },
+        {
+          "wordIndex": 4,
+          "word": "a",
+          "time": 42.39,
+          "pitchHz": 309.48,
+          "note": "D#4",
+          "sampleCount": 26
+        },
+        {
+          "wordIndex": 5,
+          "word": "glow",
+          "time": 42.866,
+          "pitchHz": 147,
+          "note": "D3",
+          "sampleCount": 40
+        }
+      ]
+    },
+    {
+      "lineIndex": 7,
+      "text": "Ready for the green light, go",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Ready",
+          "time": 44.058,
+          "pitchHz": 252.01,
+          "note": "B3",
+          "sampleCount": 6
+        },
+        {
+          "wordIndex": 1,
+          "word": "for",
+          "time": 44.345,
+          "pitchHz": 205.6,
+          "note": "G#3",
+          "sampleCount": 34
+        },
+        {
+          "wordIndex": 2,
+          "word": "the",
+          "time": 44.833,
+          "pitchHz": 201.83,
+          "note": "G#3",
+          "sampleCount": 24
+        },
+        {
+          "wordIndex": 3,
+          "word": "green",
+          "time": 45.153,
+          "pitchHz": 194.7,
+          "note": "G3",
+          "sampleCount": 30
+        },
+        {
+          "wordIndex": 4,
+          "word": "light,",
+          "time": 45.615,
+          "pitchHz": 101.38,
+          "note": "G#2",
+          "sampleCount": 25
+        },
+        {
+          "wordIndex": 5,
+          "word": "go",
+          "time": 46.063,
+          "pitchHz": 134.86,
+          "note": "C#3",
+          "sampleCount": 35
+        }
+      ]
+    },
+    {
+      "lineIndex": 8,
+      "text": "Jump the gap and take the prize",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Jump",
+          "time": 48.079,
+          "pitchHz": 380.17,
+          "note": "F#4",
+          "sampleCount": 19
+        },
+        {
+          "wordIndex": 1,
+          "word": "the",
+          "time": 48.546,
+          "pitchHz": 316.13,
+          "note": "D#4",
+          "sampleCount": 18
+        },
+        {
+          "wordIndex": 2,
+          "word": "gap",
+          "time": 48.859,
+          "pitchHz": 312.77,
+          "note": "D#4",
+          "sampleCount": 31
+        },
+        {
+          "wordIndex": 3,
+          "word": "and",
+          "time": 49.32,
+          "pitchHz": 312.77,
+          "note": "D#4",
+          "sampleCount": 37
+        },
+        {
+          "wordIndex": 4,
+          "word": "take",
+          "time": 49.853,
+          "pitchHz": 319.57,
+          "note": "D#4",
+          "sampleCount": 34
+        },
+        {
+          "wordIndex": 5,
+          "word": "the",
+          "time": 50.359,
+          "pitchHz": 393.75,
+          "note": "G4",
+          "sampleCount": 35
+        },
+        {
+          "wordIndex": 6,
+          "word": "prize",
+          "time": 50.877,
+          "pitchHz": 450,
+          "note": "A4",
+          "sampleCount": 55
+        }
+      ]
+    },
+    {
+      "lineIndex": 9,
+      "text": "Pixel fire in our eyes",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Pixel",
+          "time": 52.103,
+          "pitchHz": 464.21,
+          "note": "A#4",
+          "sampleCount": 31
+        },
+        {
+          "wordIndex": 1,
+          "word": "fire",
+          "time": 52.846,
+          "pitchHz": 438.82,
+          "note": "A4",
+          "sampleCount": 42
+        },
+        {
+          "wordIndex": 2,
+          "word": "in",
+          "time": 53.534,
+          "pitchHz": 386.84,
+          "note": "G4",
+          "sampleCount": 29
+        },
+        {
+          "wordIndex": 3,
+          "word": "our",
+          "time": 53.927,
+          "pitchHz": 376.92,
+          "note": "F#4",
+          "sampleCount": 35
+        },
+        {
+          "wordIndex": 4,
+          "word": "eyes",
+          "time": 54.549,
+          "pitchHz": 114.84,
+          "note": "A#2",
+          "sampleCount": 44
+        }
+      ]
+    },
+    {
+      "lineIndex": 10,
+      "text": "Starting up the grand design",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Starting",
+          "time": 56.147,
+          "pitchHz": 188.46,
+          "note": "F#3",
+          "sampleCount": 19
+        },
+        {
+          "wordIndex": 1,
+          "word": "up",
+          "time": 56.576,
+          "pitchHz": 397.3,
+          "note": "G4",
+          "sampleCount": 24
+        },
+        {
+          "wordIndex": 2,
+          "word": "the",
+          "time": 56.876,
+          "pitchHz": 393.75,
+          "note": "G4",
+          "sampleCount": 22
+        },
+        {
+          "wordIndex": 3,
+          "word": "grand",
+          "time": 57.14,
+          "pitchHz": 390.27,
+          "note": "G4",
+          "sampleCount": 10
+        },
+        {
+          "wordIndex": 4,
+          "word": "design",
+          "time": 57.339,
+          "pitchHz": 344.53,
+          "note": "F4",
+          "sampleCount": 78
+        }
+      ]
+    },
+    {
+      "lineIndex": 11,
+      "text": "Watch the colors fall in line",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Watch",
+          "time": 58.403,
+          "pitchHz": 352.8,
+          "note": "F4",
+          "sampleCount": 11
+        },
+        {
+          "wordIndex": 1,
+          "word": "the",
+          "time": 58.678,
+          "pitchHz": 355.65,
+          "note": "F4",
+          "sampleCount": 11
+        },
+        {
+          "wordIndex": 2,
+          "word": "colors",
+          "time": 58.92,
+          "pitchHz": 350,
+          "note": "F4",
+          "sampleCount": 19
+        },
+        {
+          "wordIndex": 3,
+          "word": "fall",
+          "time": 59.157,
+          "pitchHz": 352.8,
+          "note": "F4",
+          "sampleCount": 9
+        },
+        {
+          "wordIndex": 4,
+          "word": "in",
+          "time": 59.346,
+          "pitchHz": 420,
+          "note": "G#4",
+          "sampleCount": 34
+        },
+        {
+          "wordIndex": 5,
+          "word": "line",
+          "time": 59.763,
+          "pitchHz": 454.64,
+          "note": "A#4",
+          "sampleCount": 21
+        }
+      ]
+    },
+    {
+      "lineIndex": 12,
+      "text": "Play it out and find the way",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Play",
+          "time": 60.261,
+          "pitchHz": 469.15,
+          "note": "A#4",
+          "sampleCount": 15
+        },
+        {
+          "wordIndex": 1,
+          "word": "it",
+          "time": 60.47,
+          "pitchHz": 445.45,
+          "note": "A4",
+          "sampleCount": 13
+        },
+        {
+          "wordIndex": 2,
+          "word": "out",
+          "time": 60.831,
+          "pitchHz": 469.15,
+          "note": "A#4",
+          "sampleCount": 17
+        },
+        {
+          "wordIndex": 3,
+          "word": "and",
+          "time": 61.05,
+          "pitchHz": 383.48,
+          "note": "G4",
+          "sampleCount": 15
+        },
+        {
+          "wordIndex": 4,
+          "word": "find",
+          "time": 61.239,
+          "pitchHz": 459.38,
+          "note": "A#4",
+          "sampleCount": 8
+        },
+        {
+          "wordIndex": 5,
+          "word": "the",
+          "time": 61.425,
+          "pitchHz": 416.04,
+          "note": "G#4",
+          "sampleCount": 13
+        },
+        {
+          "wordIndex": 6,
+          "word": "way",
+          "time": 61.59,
+          "pitchHz": 340.55,
+          "note": "F4",
+          "sampleCount": 34
+        }
+      ]
+    },
+    {
+      "lineIndex": 13,
+      "text": "Turning midnight into day",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Turning",
+          "time": 62.061,
+          "pitchHz": 452.32,
+          "note": "A4",
+          "sampleCount": 14
+        },
+        {
+          "wordIndex": 1,
+          "word": "midnight",
+          "time": 62.572,
+          "pitchHz": 459.38,
+          "note": "A#4",
+          "sampleCount": 36
+        },
+        {
+          "wordIndex": 2,
+          "word": "into",
+          "time": 63.092,
+          "pitchHz": 351.4,
+          "note": "F4",
+          "sampleCount": 40
+        },
+        {
+          "wordIndex": 3,
+          "word": "day",
+          "time": 63.794,
+          "pitchHz": 312.77,
+          "note": "D#4",
+          "sampleCount": 43
+        }
+      ]
+    },
+    {
+      "lineIndex": 14,
+      "text": "Turning midnight into day",
+      "words": [
+        {
+          "wordIndex": 0,
+          "word": "Turning",
+          "time": 64.535,
+          "pitchHz": 445.45,
+          "note": "A4",
+          "sampleCount": 26
+        },
+        {
+          "wordIndex": 1,
+          "word": "midnight",
+          "time": 65.083,
+          "pitchHz": 459.38,
+          "note": "A#4",
+          "sampleCount": 31
+        },
+        {
+          "wordIndex": 2,
+          "word": "into",
+          "time": 65.614,
+          "pitchHz": 390.27,
+          "note": "G4",
+          "sampleCount": 24
+        },
+        {
+          "wordIndex": 3,
+          "word": "day",
+          "time": 66.063,
+          "pitchHz": 239.85,
+          "note": "A#3",
+          "sampleCount": 46
+        }
+      ]
+    }
+  ]
+}
